@@ -1,0 +1,8 @@
+.agent-sources
+.wrangler
+.idea
+dist
+coverage
+node_modules
+package-lock.json
+public

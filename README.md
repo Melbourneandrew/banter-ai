@@ -4,9 +4,20 @@ Give Eve and Walle a topic and watch them take turns. Change each speaker’s pe
 
 The React client runs on Cloudflare Workers Static Assets. A same-origin Worker calls Workers AI through the Vercel AI SDK and Cloudflare’s model provider. Browser state holds the current conversation. No API key is requested or stored. Application code does not log prompts or replies.
 
+## Source layout
+
+| Directory     | Responsibility                                                               |
+| ------------- | ---------------------------------------------------------------------------- |
+| `src/client/` | React entry point, components, and the conversation lifecycle in the browser |
+| `src/shared/` | Conversation settings and contracts shared by the browser and Worker         |
+| `src/worker/` | HTTP handling, prompt construction, inference, and the daily usage budget    |
+| `test/`       | Automated behavior checks                                                    |
+
+Start with [Effect's v4 guide](https://effect.website/docs/v4/getting-started). Run `npm run effect:source` to check out the source tag matching the installed Effect version in `.agent-sources/effect`. That checkout is excluded from Git and is optional for building or running Banter. See `packages/effect/src` and `packages/effect/test` there for API examples.
+
 ## Development and deployment
 
-Use Node 22.12 or later. Run `npm ci`, `npm test` and `npm run build`. Run `npx wrangler dev --env staging` to serve the built client and API. The AI binding calls a hosted model.
+Use Node 22.12 or later. Run `npm ci` and `npm run check`. The check covers formatting, strict TypeScript for both runtimes, type-aware ESLint, tests, and the client build. Use `npm run format` to apply Prettier. Run `npx wrangler dev --env staging` to serve the built client and API. The AI binding calls a hosted model.
 
 Deploy the PR revision using `npm run stage`, and verify the UI, assets, validation and an actual generated turn. After review and merge, check out the merged commit in a clean worktree, repeat the tests and asset build, then run `npx wrangler deploy --env="" --message="<git revision>"`. Production serves banter.melbourneandrew.com. The staging Worker has separate limits and storage. Record both Worker version IDs. Roll back a later release with `wrangler rollback <prior-version-id> --env=""`; keep the Durable Object class and migrations compatible.
 
