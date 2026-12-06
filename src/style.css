@@ -28,3 +28,6 @@ body {
 }
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/inter.woff2') format('woff2')}
 body{font-family:Inter,Arial,sans-serif}
+
+/* Original dialog inherited the composer row’s space-x-2 sibling margin. */
+#settings_modal{margin-left:.5rem}
