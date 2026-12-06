@@ -1,16 +1,12 @@
 {
   "name": "banter-ai",
-  "main": "src/worker.js",
+  "main": "src/worker/index.ts",
   "compatibility_date": "2026-05-01",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": [
-      "/api/*"
-    ]
+    "run_worker_first": ["/api/*"]
   },
   "workers_dev": false,
   "preview_urls": false,
@@ -28,9 +24,7 @@
   "migrations": [
     {
       "tag": "v1",
-      "new_sqlite_classes": [
-        "Budget"
-      ]
+      "new_sqlite_classes": ["Budget"]
     }
   ],
   "ratelimits": [
@@ -54,9 +48,7 @@
       "assets": {
         "directory": "./dist",
         "binding": "ASSETS",
-        "run_worker_first": [
-          "/api/*"
-        ]
+        "run_worker_first": ["/api/*"]
       },
       "ai": {
         "binding": "AI"
@@ -72,9 +64,7 @@
       "migrations": [
         {
           "tag": "v1",
-          "new_sqlite_classes": [
-            "Budget"
-          ]
+          "new_sqlite_classes": ["Budget"]
         }
       ],
       "name": "banter-ai-staging",
