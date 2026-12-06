@@ -5,7 +5,7 @@ export const defaults = {
   middle: 'Answer the previous speaker and pose a thoughtful question.',
   last: 'Conclude the conversation without asking a question.'
 }
-export const MODEL = '@cf/meta/llama-3.2-3b-instruct'
+export const MODEL = '@cf/google/gemma-4-26b-a4b-it'
 export const DAILY_LIMIT = 300
 export function buildPrompt(input) {
   const text = (s,n) => typeof s === 'string' && s.trim() && s.length <= n

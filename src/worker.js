@@ -29,7 +29,7 @@ export default {async fetch(req,env) {
   const reservation=await env.BUDGET.get(env.BUDGET.idFromName('global')).fetch('https://budget/reserve')
   if(!reservation.ok) return json({error:'Daily conversation allowance reached.'},429)
   try {
-    const {text}=await generateText({model:createAI({binding:env.AI}).languageModel(MODEL),...prompt,maxOutputTokens:100,maxRetries:0,abortSignal:AbortSignal.timeout(30000)})
+    const {text}=await generateText({model:createAI({binding:env.AI}).languageModel(MODEL,{chatTemplateKwargs:{enable_thinking:false}}),...prompt,maxOutputTokens:100,maxRetries:0,abortSignal:AbortSignal.timeout(30000)})
     if(!text.trim()) throw new Error('empty')
     return json({text:text.trim().slice(0,750)})
   } catch {return json({error:'The model could not respond. Try again shortly.'},503)}
