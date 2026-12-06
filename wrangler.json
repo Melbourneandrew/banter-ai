@@ -1,0 +1,96 @@
+{
+  "name": "banter-ai",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BUDGET",
+        "class_name": "Budget"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Budget"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LIMITER",
+      "namespace_id": "89811",
+      "simple": {
+        "limit": 24,
+        "period": 60
+      }
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "banter.melbourneandrew.com",
+      "custom_domain": true
+    }
+  ],
+  "env": {
+    "staging": {
+      "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        "run_worker_first": [
+          "/api/*"
+        ]
+      },
+      "ai": {
+        "binding": "AI"
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "BUDGET",
+            "class_name": "Budget"
+          }
+        ]
+      },
+      "migrations": [
+        {
+          "tag": "v1",
+          "new_sqlite_classes": [
+            "Budget"
+          ]
+        }
+      ],
+      "name": "banter-ai-staging",
+      "workers_dev": true,
+      "preview_urls": false,
+      "routes": [],
+      "ratelimits": [
+        {
+          "name": "LIMITER",
+          "namespace_id": "89812",
+          "simple": {
+            "limit": 24,
+            "period": 60
+          }
+        }
+      ]
+    }
+  }
+}
