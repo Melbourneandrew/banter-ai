@@ -11,11 +11,12 @@
     "deploy": "npm run build && wrangler deploy",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -p tsconfig.client.json && tsc -p tsconfig.worker.json && tsc -p tsconfig.scripts.json",
-    "lint": "eslint src --max-warnings 0",
+    "typecheck": "npm run typecheck:app && tsc -p tsconfig.tests.json",
+    "lint": "eslint src test scripts --max-warnings 0",
     "check": "npm run format:check && npm run typecheck && npm run lint && npm test && npm run build",
     "effect:source": "bash scripts/effect-source.sh",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "typecheck:app": "tsc -p tsconfig.client.json && tsc -p tsconfig.worker.json && tsc -p tsconfig.scripts.json"
   },
   "dependencies": {
     "agents": "0.33.0",
@@ -35,7 +36,7 @@
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "postcss": "8.5.16",
+    "postcss": "8.5.34",
     "prettier": "^3.10.2",
     "tailwindcss": "3.3.3",
     "tsx": "^4.23.15",

@@ -5,11 +5,16 @@ import prettier from 'eslint-config-prettier';
 export default tseslint.config(
   { ignores: ['.agent-sources/**', '.wrangler/**', 'dist/**', 'coverage/**', '.idea/**'] },
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'test/**/*.ts', 'scripts/**/*.ts'],
     extends: [js.configs.recommended, ...tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: {
-        project: ['./tsconfig.client.json', './tsconfig.worker.json'],
+        project: [
+          './tsconfig.client.json',
+          './tsconfig.worker.json',
+          './tsconfig.scripts.json',
+          './tsconfig.tests.json',
+        ],
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -71,5 +76,6 @@ export default tseslint.config(
       ],
     },
   },
+  { files: ['scripts/**/*.ts'], rules: { 'no-console': 'off' } },
   prettier,
 );

@@ -7,20 +7,20 @@ import { defaults } from '../src/shared/conversation';
 import { Budget } from '../src/worker/budget';
 
 const opening = { topic: 'Gardens', history: [], turns: 3 };
-test('the opening, alternating speaker and closing instructions are unchanged', async () => {
+await test('the opening, alternating speaker and closing instructions are unchanged', async () => {
   const prompt = (history: string[]) => Effect.runPromise(buildPrompt({ ...opening, history }));
   assert.match((await prompt([])).system, /Eve.*Introduce/);
   assert.match((await prompt(['Hello'])).system, /Walle.*previous speaker/);
   assert.match((await prompt(['a', 'b'])).system, /Eve.*Conclude/);
 });
 
-test('the last three replies keep their original speaker labels', async () => {
+await test('the last three replies keep their original speaker labels', async () => {
   const input = { topic: 'Gardens', history: ['old', 'b', 'c', 'd'], turns: 6, settings: null };
   const { prompt } = await Effect.runPromise(buildPrompt(input));
   assert.equal(prompt, 'Topic: Gardens\nWalle: b\nEve: c\nWalle: d\nEve:');
 });
 
-test('malformed turns are rejected before inference', async () => {
+await test('malformed turns are rejected before inference', async () => {
   for (const extra of [
     { turns: 11 },
     { turns: 2.5 },
@@ -35,7 +35,7 @@ test('malformed turns are rejected before inference', async () => {
   }
 });
 
-test('budget reservations are atomic and reset on the next UTC date', () => {
+await test('budget reservations are atomic and reset on the next UTC date', () => {
   const db = new DatabaseSync(':memory:');
   try {
     const sql = {
