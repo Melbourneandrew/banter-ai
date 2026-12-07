@@ -17,7 +17,7 @@ Start with [Effect's v4 guide](https://effect.website/docs/v4/getting-started). 
 
 ## Development and deployment
 
-Use Node 22.12 or later. Run `npm ci` and `npm run check`. The check covers formatting, strict TypeScript for both runtimes, type-aware ESLint, tests, and the client build. Use `npm run format` to apply Prettier. Run `npx wrangler dev --env staging` to serve the built client and API. The AI binding calls a hosted model.
+Use Node 22.12 or later. Run `npm ci` and `npm run check`. The check covers Prettier and type-aware ESLint, strict TypeScript for the client, Worker, tests and smoke script, the behavior tests, and the client build. Use `npm run format` to apply Prettier. Run `npx wrangler dev --env staging` to serve the built client and API. The AI binding calls a hosted model.
 
 Deploy the PR revision using `npm run stage`, and verify the UI, assets, validation and an actual generated turn. After review and merge, check out the merged commit in a clean worktree, repeat the tests and asset build, then run `npx wrangler deploy --env="" --message="<git revision>"`. Production serves banter.melbourneandrew.com. The staging Worker has separate limits and storage. Record both Worker version IDs. Roll back a later release with `wrangler rollback <prior-version-id> --env=""`; keep the Durable Object class and migrations compatible.
 

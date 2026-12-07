@@ -40,7 +40,7 @@ function fixtures(denied = false, unavailable = false) {
   const services = Layer.merge(quota, replies);
   return { calls, run: (req: Request) => runRequest(req, services) };
 }
-test('request guards return JSON and do not consume quota or invoke the model', async () => {
+await test('request guards return JSON and do not consume quota or invoke the model', async () => {
   const { calls, run } = fixtures();
   const cases: [Request, number, string][] = [
     [new Request(origin + '/elsewhere'), 404, 'Unknown endpoint'],
@@ -64,14 +64,14 @@ test('request guards return JSON and do not consume quota or invoke the model', 
   }
   assert.deepEqual(calls, []);
 });
-test('valid requests reserve quota before generating a reply', async () => {
+await test('valid requests reserve quota before generating a reply', async () => {
   const { calls, run } = fixtures();
   const response = await run(request(valid, { 'CF-Connecting-IP': '192.0.2.1' }));
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { text: 'A reply' });
   assert.deepEqual(calls, ['reserve 192.0.2.1', 'generate Topic: Robots\n\nEve:']);
 });
-test('exhausted budget never reaches the model and a model failure does not repeat a reservation', async () => {
+await test('exhausted budget never reaches the model and a model failure does not repeat a reservation', async () => {
   const full = fixtures(true);
   assert.equal((await full.run(request(valid))).status, 429);
   assert.deepEqual(full.calls, ['reserve unknown']);

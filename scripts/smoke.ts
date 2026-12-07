@@ -12,7 +12,7 @@ const request = Effect.fn('Smoke.request')(function* (
   path: string,
   status: number,
   body?: unknown,
-  requestOrigin = origin,
+  requestOrigin: string = origin,
 ) {
   const response = yield* Effect.tryPromise((signal) =>
     fetch(new URL(path, origin), {

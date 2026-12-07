@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useReducer } from 'react';
 import type { Settings } from '../shared/conversation';
+import { conversationReducer, initialConversation } from './conversationState';
 
 export function useConversation() {
-  const [history, setHistory] = useState<readonly string[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [showHint, setShowHint] = useState(true);
-  const [error, setError] = useState('');
+  const [state, dispatch] = useReducer(conversationReducer, initialConversation);
   const active = useRef<AbortController | null>(null);
 
   useEffect(
@@ -24,31 +22,43 @@ export function useConversation() {
       turns > 10 ||
       Object.values(settings).some((value) => !value.trim())
     ) {
-      setError('Choose 2–10 messages and fill in each instruction in settings.');
+      dispatch({
+        type: 'failed',
+        message: 'Choose 2–10 messages and fill in each instruction in settings.',
+      });
       return;
     }
 
     const run = new AbortController();
     active.current = run;
-    setBusy(true);
-    setShowHint(false);
-    setError('');
-    setHistory([]);
+    dispatch({ type: 'started' });
     try {
       const { runConversation } = await import('./conversation');
       if (!run.signal.aborted) {
-        await runConversation({ topic, settings, turns }, setHistory, setError, run.signal);
+        await runConversation(
+          { topic, settings, turns },
+          (text) => dispatch({ type: 'reply', turn: { id: crypto.randomUUID(), text } }),
+          (message) => dispatch({ type: 'failed', message }),
+          run.signal,
+        );
       }
     } catch {
       // An interrupted run is a normal Stop or unmount. Only report unexpected failures.
-      if (!run.signal.aborted) setError('Unable to get a reply.');
+      if (!run.signal.aborted) dispatch({ type: 'failed', message: 'Unable to get a reply.' });
     } finally {
       if (active.current === run) {
         active.current = null;
-        setBusy(false);
+        dispatch({ type: 'finished' });
       }
     }
   }
 
-  return { history, busy, error, start, stop: () => active.current?.abort(), showHint };
+  return {
+    history: state.history,
+    busy: state.phase === 'running',
+    error: state.error,
+    start,
+    stop: () => active.current?.abort(),
+    showHint: state.phase === 'initial',
+  };
 }
